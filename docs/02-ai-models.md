@@ -101,11 +101,31 @@
 | --- | --- | --- | --- |
 | ChatGPT 데스크톱 앱의 ChatGPT (Chat, Work) | 대화와 업무 작업 | 질문, 글쓰기, 자료 정리(Chat), 파일을 다루는 긴 업무(Work). 코드 프로젝트를 Git 기록과 함께 고치는 용도는 아님 | 모든 사람 |
 | ChatGPT 데스크톱 앱의 Codex | 화면으로 쓰는 코딩 에이전트 | 프로젝트의 파일을 직접 고침. 여러 작업을 나란히 진행하고, Git 기능과 자동화를 화면에서 사용 | 터미널이 낯선 입문자 |
-| Codex CLI | 터미널에서 쓰는 코딩 에이전트 | 앱의 Codex와 같은 계정과 설정을 사용. 스크립트 연결과 자동화에 강함 | 터미널에 익숙한 개발자 |
+| Codex CLI | 터미널에서 쓰는 코딩 에이전트 | 앱의 Codex와 같은 계정과 설정을 사용. `codex exec`로 스크립트와 CI에 연결 | 터미널에 익숙한 개발자 |
 
 - Codex 데스크톱 앱은 2026년 7월 9일에 ChatGPT 데스크톱 앱으로 합쳐졌습니다. 지금은 앱 하나 안에서 ChatGPT(그 안에 Chat과 Work)와 Codex를 골라 씁니다. 예전 ChatGPT 앱은 "ChatGPT Classic"이라는 이름으로 남아 있습니다.
 - 2026년 11월 2일에 OpenAI가 Chat과 Work 탭을 하나로 합친다고 알렸고, 11월 25일 기준으로 일부 Pro 구독자부터 배포가 시작되었습니다. 모든 사용자에게 적용되는 시점은 확인되지 않았습니다. 이 통합에서도 Codex는 별도 도구로 남습니다.
 - 앱의 Codex와 Codex CLI는 같은 설정과 AGENTS.md 파일을 읽습니다. AGENTS.md는 Claude Code의 CLAUDE.md에 해당하는 규칙 파일입니다.
+
+#### 앱의 Codex와 Codex CLI의 세부 차이
+
+| 항목 | ChatGPT 앱의 Codex | Codex CLI |
+| --- | --- | --- |
+| 화면 | 프로젝트별 채팅 목록, 변경 내용 비교 화면, 내장 터미널 | 터미널 화면 하나 |
+| 여러 작업 동시 진행 | 프로젝트와 채팅 여러 개를 나란히 보면서 관리 | 터미널 창을 여러 개 열어서 직접 관리 |
+| Git worktree | 앱에 통합된 기능. 새 채팅을 worktree에서 시작하고, 환경 준비 스크립트를 자동 실행 | `--worktree` 옵션과 `/worktree` 명령으로 사용. 로컬 실행에서만 가능 |
+| 예약 작업(자동화) | 있음. 앱 화면에서 만들고 관리 | 관리 화면 없음 |
+| 내장 브라우저 | 있음 | 없음 |
+| 플러그인 화면 | 있음. 마켓플레이스와 설치 화면 | 플러그인은 쓸 수 있으나 화면은 없음 |
+| 스크립트와 CI 연결 | 해당 없음 | `codex exec`로 비대화형 실행. 파이프라인에 AI 단계를 넣을 때 사용 |
+| 설치 | ChatGPT 데스크톱 앱 안에 포함. macOS와 Windows | npm, Homebrew, 설치 스크립트. macOS, Linux, Windows |
+| 같은 것 | 같은 에이전트, 같은 계정, 같은 AGENTS.md, 스킬과 MCP 서버 재사용 | 앞 칸과 동일 |
+
+- 공식 개발자 커뮤니티의 비교표는 기능이 가장 많은 쪽을 데스크톱으로, 터미널 작업과 스크립트와 CI에는 CLI를 권합니다. 같은 프로젝트에서 두 곳을 섞어 써도 됩니다.
+- 위 표의 "앱에만 있음"과 "CLI에만 있음" 중 공식 문서로 직접 확인한 것은 worktree, 내장 브라우저, 예약 작업 화면, `codex exec`, 설치 방식입니다.
+- 아래 항목은 2차 자료(비교 블로그 등)에만 있어 확정하지 않았습니다. 원격 서버(SSH) 프로젝트 지원, 휴대폰 승인, Intel Mac 지원 여부, 앱이 새 기능을 먼저 받는다는 말입니다. 필요하면 공식 문서에서 다시 확인하십시오.
+- Linux용 앱은 미리보기 단계로 알려져 있으나 이번 조사에서 공식 문서로 확인하지는 못했습니다.
+- 갱신 주기는 공식 문서에 적혀 있지 않습니다. CLI는 변경 기록 페이지에 버전별로 올라옵니다.
 
 ### 두 회사 도구의 대응 관계
 
@@ -122,9 +142,9 @@
 - 입문자는 화면으로 쓰는 코딩 에이전트(Code 탭 또는 앱의 Codex)로 시작합니다. 이 교재의 4장 이후는 Claude Code를 기준으로 설명합니다.
 - CLI는 자동화가 필요해질 때 배워도 늦지 않습니다. 엔진이 같아서 익힌 지시 방법은 그대로 쓸 수 있습니다.
 - 에이전트 팀 토론처럼 CLI에만 있는 기능이 필요하거나, 가장 새 기능을 바로 쓰고 싶으면 CLI를 씁니다. 코드 변경을 눈으로 확인하는 일이 많으면 Code 탭이 편합니다. 두 곳을 같은 프로젝트에서 함께 써도 됩니다.
-- 이 절의 OpenAI 쪽(Codex 앱과 CLI)의 세부 기능 차이는 아직 조사하지 않았습니다.
+- Codex도 같습니다. 여러 작업을 화면에서 나란히 관리하거나 내장 브라우저와 예약 작업을 쓰려면 앱, 스크립트와 CI에 넣으려면 CLI가 맞습니다.
 
-이 절의 내용은 2026년 12월 기준입니다. 출처: [Claude Code 데스크톱 문서](https://code.claude.com/docs/en/desktop), [Claude Code 데스크톱 시작하기](https://code.claude.com/docs/en/desktop-quickstart), [Codex 앱 기능](https://developers.openai.com/codex/app/features.md), [새 ChatGPT 데스크톱 앱으로 옮기기](https://help.openai.com/en/articles/20001276), [Claude Cowork와 채팅이 하나의 Claude로 통합됨](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude), [웹·데스크톱·모바일에서 Cowork 사용하기](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile), [Claude Code 에이전트 팀](https://code.claude.com/docs/en/agent-teams), [Claude도 이미지를 만들 수 있나요? (Anthropic 도움말)](https://support.claude.com/en/articles/9002504-can-claude-produce-images), [Nano Banana 3 모델 카드 (Google DeepMind)](https://deepmind.google/models/model-cards/nano-banana-3/), [Nano Banana 3 리뷰와 Arena 순위](https://aimlapi.com/blog/nano-banana-3-review), [GPT Image 2.6 출시 정리](https://wpnews.pro/news/gpt-image-2-6-is-out-markup-editing-svg-and-gif-output-and-what-it-costs-per), [데스크톱 앱 내장 Claude Code 버전 고정 문제(GitHub 이슈)](https://github.com/anthropics/claude-code/issues/116671)
+이 절의 내용은 2026년 12월 기준입니다. 출처: [Claude Code 데스크톱 문서](https://code.claude.com/docs/en/desktop), [Claude Code 데스크톱 시작하기](https://code.claude.com/docs/en/desktop-quickstart), [Codex 앱 기능](https://developers.openai.com/codex/app/features.md), [새 ChatGPT 데스크톱 앱으로 옮기기](https://help.openai.com/en/articles/20001276), [Claude Cowork와 채팅이 하나의 Claude로 통합됨](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude), [웹·데스크톱·모바일에서 Cowork 사용하기](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile), [Claude Code 에이전트 팀](https://code.claude.com/docs/en/agent-teams), [Claude도 이미지를 만들 수 있나요? (Anthropic 도움말)](https://support.claude.com/en/articles/9002504-can-claude-produce-images), [Nano Banana 3 모델 카드 (Google DeepMind)](https://deepmind.google/models/model-cards/nano-banana-3/), [Nano Banana 3 리뷰와 Arena 순위](https://aimlapi.com/blog/nano-banana-3-review), [GPT Image 2.6 출시 정리](https://wpnews.pro/news/gpt-image-2-6-is-out-markup-editing-svg-and-gif-output-and-what-it-costs-per), [데스크톱 앱 내장 Claude Code 버전 고정 문제(GitHub 이슈)](https://github.com/anthropics/claude-code/issues/116671), [Codex CLI 개요](https://learn.chatgpt.com/docs/codex/cli), [Codex CLI 명령 옵션](https://learn.chatgpt.com/docs/cli/reference), [Codex 앱 소개(OpenAI)](https://openai.com/index/introducing-the-codex-app/), [Codex 데스크톱, CLI, API 비교(OpenAI 개발자 커뮤니티)](https://community.openai.com/t/codex-desktop-cli-and-apis-a-practical-comparison-for-developers/1409910)
 
 ## 기억할 원칙 3가지
 
