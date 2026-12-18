@@ -50,6 +50,66 @@
 
 7장 체크리스트에서 통과하지 못한 항목을 그대로 지시로 바꾸면 구체적인 피드백이 됩니다.
 
+### 핵심 행동(CTA): 화면마다 하나
+
+| 용어 | 뜻 |
+| --- | --- |
+| 핵심 행동 (Primary Action) | 이 화면에서 사용자가 해 주길 바라는 행동 하나 |
+| CTA (Call to Action) | 핵심 행동을 부르는 버튼이나 링크. 짧고 행동을 말하는 문구를 쓴다. 예: "투표하기" |
+
+CTA는 사용자를 다음 단계로 안내하는 버튼이나 링크이고, 문구는 짧고 행동 중심으로 쓰는 것이 일반적입니다. 디자인 시스템 문서 중에는 한 화면에 주요 CTA를 하나만 두라고 안내하는 곳도 있습니다. 주요 행동이 여러 개면 서로 효과가 약해지고 사용자가 무엇을 해야 할지 알기 어렵기 때문입니다.
+
+2절 지시 공식의 "이 화면에서 사용자가 할 일 하나" 칸이 곧 핵심 행동입니다. 7장의 시각 위계로 말하면, 핵심 행동 버튼이 화면에서 가장 눈에 띄어야 합니다.
+
+### 디자인 의도와 디자인 근거
+
+| 용어 | 뜻 | 예시 |
+| --- | --- | --- |
+| 디자인 의도 (Design Intent) | 이 화면이 이루려는 목표 | 처음 온 사람이 설명 없이 투표를 시작한다 |
+| 디자인 근거 (Design Rationale) | 왜 그렇게 그렸는지에 대한 이유. 검토했다가 버린 대안도 포함한다 | 버튼을 하나만 뒀다. 선택지가 늘면 결정이 느려진다(힉의 법칙). 로그인은 이번 범위 밖이라 뺐다 |
+
+디자인 근거는 HCI(사람과 컴퓨터의 상호작용) 분야에서 오래 쓰여 온 용어입니다. 선택한 이유와 선택하지 않은 이유를 함께 적어, 읽는 사람이 왜 그렇게 했는지 알 수 있게 하는 기록입니다. 의도와 근거를 이렇게 나누는 구분은 이 교재의 정리이고, 출처마다 쓰는 방식이 조금씩 다릅니다.
+
+AI가 만든 화면은 이유 없이 결과만 나옵니다. 의도와 근거를 적어 두면 나중에 "왜 이렇게 했지"를 다시 따지는 일을 줄일 수 있습니다.
+
+### 의도와 근거를 AI에게 쓰게 하는 방법
+
+교재가 제안하는 운영 방법이며, 외부 출처는 없습니다.
+
+2절 지시 공식에 두 칸을 더합니다.
+
+```markdown
+## 이 화면의 의도
+(예: 처음 온 사람이 설명 없이 투표를 시작한다)
+
+## 핵심 행동
+(예: "투표하기" 버튼 하나)
+```
+
+그리고 CLAUDE.md에 한 줄을 추가해 PR에 근거가 남게 합니다.
+
+```markdown
+- 화면을 만들면 PR 본문에 "디자인 근거"를 적는다. 왜 이렇게 만들었는지 3줄 이내, 검토했다가 버린 대안이 있으면 1개.
+```
+
+### 디자인 크리틱: 의도 기준으로 점검하기
+
+디자인 크리틱(Design Critique)은 디자인을 분석하고, 그 디자인이 목표를 달성하는지에 대해 피드백하는 일입니다. 닐슨노먼그룹은 크리틱을 하려면 해결할 문제와 사용자에 대한 합의가 먼저 있어야 하고, 그것이 없으면 피드백이 주관적이 된다고 설명합니다.
+
+| 구분 | 피드백(반응) | 크리틱 |
+| --- | --- | --- |
+| 기준 | 취향, 첫인상 | 의도와 목표 |
+| 예 | "별로야" | "의도는 바로 투표를 시작하는 건데, 버튼이 3개라 핵심 행동이 묻힌다" |
+
+앞에서 적어 둔 의도와 핵심 행동이 곧 크리틱의 기준이 됩니다. AI에게 이렇게 시킬 수 있습니다.
+
+```markdown
+이 화면의 의도는 "처음 온 사람이 설명 없이 투표를 시작한다"이고 핵심 행동은 "투표하기" 버튼이야.
+이 의도를 방해하는 요소를 위치와 이유로 3개 이내로 말해줘. 취향 의견은 빼줘.
+```
+
+주의할 점이 있습니다. AI의 크리틱은 실제 사용자 반응이 아닙니다. 7장의 5초 테스트와 한 명 관찰을 함께 해야 합니다.
+
 ## 4. 디자인 시스템: AI에게 같은 기준을 계속 주는 법
 
 화면을 하나씩 지시하면 화면마다 색, 간격, 버튼 모양이 조금씩 달라집니다. AI는 대화가 바뀌면 이전 결정을 잊기 때문입니다. 이것을 막는 방법이 디자인 시스템입니다.
@@ -154,6 +214,8 @@ PR 요약이나 파일 목록에서 `#0a66ff` 같은 색 값이 화면 코드 �
 
 - [ ] 레퍼런스를 붙여 디자인 지시를 해 봤다
 - [ ] 모호한 피드백을 구체적인 피드백으로 바꿀 수 있다
+- [ ] 화면마다 핵심 행동 하나와 디자인 의도를 적어 지시했다
+- [ ] AI가 PR에 디자인 근거를 남기게 했고, 의도를 기준으로 크리틱을 시켜 봤다
 - [ ] 디자인 시스템, 디자인 토큰, 컴포넌트의 차이를 한 문장씩 말할 수 있다
 - [ ] 기본, 의미 두 층의 컬러 토큰을 설명하고, 화면에서 색 값을 직접 쓴 곳을 찾아 고치게 시켜 봤다
 - [ ] 디자인 규칙 파일을 만들어 AI가 따르게 해 봤다
@@ -167,3 +229,9 @@ PR 요약이나 파일 목록에서 `#0a66ff` 같은 색 값이 화면 코드 �
 - [Design Tokens Format Module (Design Tokens Community Group, 초안)](https://www.designtokens.org/tr/drafts/format/)
 - [Tokens and Theming Basics (Wix Design System)](https://dev.wix.com/docs/wix-design-system/foundations/tokens-and-theming-basics)
 - [Theme tokens (Zebra Design System)](https://design.zebra.com/docs/theme-tokens)
+- [What Is a Critique? (Nielsen Norman Group)](https://www.nngroup.com/articles/design-critiques/)
+- [Design Rationale (WPI, HCI 수업 자료)](https://web.cs.wpi.edu/~dcb/courses/CS3041/rationale.html)
+- [Design rationale (Wikipedia)](https://en.wikipedia.org/wiki/Design_rationale)
+- [Button, Call to action (NICE Design System)](https://design-system.nice.org.uk/components/button/)
+- [Call to Action Component (Syracuse University)](https://websites.syr.edu/component/cta)
+- [Hip Hippos Do it With Others: effective design critiques (Adobe Blog)](https://blog.adobe.com/en/publish/2017/02/22/hip-hippos-do-it-with-others-three-handy-acronyms-for-creating-effective-design-critiques)
