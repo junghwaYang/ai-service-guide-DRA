@@ -11,6 +11,25 @@
 
 캡처할 때 어디가 좋은지 한 줄 메모합니다. 예: "여백이 넓어서 답답하지 않다", "버튼이 하나라 무엇을 눌러야 할지 분명하다". 7장 원칙의 이름으로 적으면 더 좋습니다.
 
+### 레퍼런스를 찾는 사이트
+
+| 사이트 | 어떤 곳인가 | 잘 맞는 용도 |
+| --- | --- | --- |
+| [Mobbin](https://mobbin.com/) | 모바일과 웹 앱 화면 스크린샷을 검색하는 레퍼런스 라이브러리. AI 에이전트용 연동(MCP)도 제공한다 | 예약, 투표, 온보딩처럼 화면 종류로 찾기 |
+| [Land-book](https://land-book.com/) | 웹사이트 디자인을 매일 모아 보여 주는 갤러리. 랜딩, 포트폴리오, 쇼핑 같은 분류가 있다 | 랜딩페이지 구성 참고 |
+| [Awwwards](https://www.awwwards.com/) | 웹사이트 디자인 어워드. 수상작과 영감 모음을 볼 수 있다 | 인상적인 웹 디자인 사례 |
+| [Dribbble](https://dribbble.com/) | 디자이너가 작업 조각을 올리는 커뮤니티 | 색, 버튼, 작은 UI 요소의 분위기 |
+| [Behance](https://www.behance.net/) | 디자이너의 프로젝트 작업물 모음 (어도비 서비스) | 한 프로젝트 전체의 구성과 과정 |
+| [Pinterest](https://www.pinterest.com/) | 이미지를 보드로 모으는 서비스. UI 전용은 아니다 | 분위기 보드 만들기 |
+
+이 표의 성격은 다음과 같습니다.
+
+- Mobbin, Land-book, Awwwards는 사이트에 접속해 소개 문구를 확인했습니다.
+- Dribbble, Behance, Pinterest의 성격은 여러 디자인 블로그의 소개를 종합한 것입니다.
+- "실제로 운영 중인 서비스"와 "디자이너의 작품"은 다릅니다. 블로그 중에는 Dribbble의 작품이 보기에는 좋아도 현실과 거리가 있을 수 있다고 평가하는 글도 있습니다. 실제 서비스에 가까운 화면은 Mobbin 쪽에서, 분위기는 나머지에서 찾는 식으로 나눠 쓰면 좋습니다. 이 구분은 교재의 제안입니다.
+- 무료로 볼 수 있는 범위와 가격은 확인하지 않았으니 사이트에서 직접 확인하세요.
+- 어느 곳에서 찾든 "색, 로고, 글자는 따라하지 마"는 그대로 적용됩니다.
+
 ## 2. 디자인 지시 공식
 
 레퍼런스 이미지를 첨부하고 아래 양식으로 지시합니다.
@@ -235,3 +254,8 @@ PR 요약이나 파일 목록에서 `#0a66ff` 같은 색 값이 화면 코드 �
 - [Button, Call to action (NICE Design System)](https://design-system.nice.org.uk/components/button/)
 - [Call to Action Component (Syracuse University)](https://websites.syr.edu/component/cta)
 - [Hip Hippos Do it With Others: effective design critiques (Adobe Blog)](https://blog.adobe.com/en/publish/2017/02/22/hip-hippos-do-it-with-others-three-handy-acronyms-for-creating-effective-design-critiques)
+- [Mobbin](https://mobbin.com/)
+- [Land-book](https://land-book.com/)
+- [Awwwards](https://www.awwwards.com/)
+- [UI Inspiration - Where to Get it From? (UXPin)](https://www.uxpin.com/studio/blog/ui-inspiration/)
+- [10 Best Design Inspiration Websites for Creatives (Streamline)](https://blog.streamlinehq.com/best-design-inspiration-websites/)
