@@ -44,6 +44,10 @@ export default defineConfig({
         items: [{ text: '9장. 전체 개발 흐름', link: '/09-full-flow' }]
       },
       {
+        text: '길을 잃지 않으려면',
+        items: [{ text: '10장. 지금 어디쯤인가', link: '/10-where-am-i' }]
+      },
+      {
         text: '부록',
         items: [{ text: '요약과 용어 사전', link: '/appendix' }]
       }
