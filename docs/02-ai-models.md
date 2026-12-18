@@ -33,17 +33,19 @@
 
 모델은 AI 프로그램 자체이고, 앱과 CLI는 그 모델을 쓰는 창구입니다. 같은 모델이라도 어느 창구로 쓰느냐에 따라 할 수 있는 일이 달라집니다. CLI(Command Line Interface)는 터미널에 글자로 명령을 입력해 프로그램을 쓰는 방식입니다.
 
-가장 큰 차이는 "내 컴퓨터의 프로젝트 파일을 직접 고칠 수 있는가"입니다. 대화형 창은 답을 글로 돌려주고, 코딩 에이전트는 폴더 안의 파일을 직접 만들고 고칩니다.
+가장 큰 차이는 파일을 다룰 수 있는가가 아니라, 무엇을 대상으로 일하고 어떤 기록을 남기는가입니다. 일반 대화창도 문서, 표, 발표자료 같은 결과물 파일을 만들 수 있습니다. 하지만 서비스 코드가 들어 있는 프로젝트 폴더를 Git 기록과 함께 고치는 일은 코딩 에이전트의 몫입니다.
 
 ### Anthropic의 도구
 
 | 도구 | 무엇인가 | 할 수 있는 일 | 맞는 사람 |
 | --- | --- | --- | --- |
-| Claude 데스크톱 앱의 Chat 탭 | 대화형 창 | 질문, 글쓰기, 자료 정리, 아이디어 검토. 프로젝트 폴더의 파일을 직접 고치는 용도가 아님 | 모든 사람 |
+| Claude 앱의 기본 대화창 (예전의 Chat과 Cowork가 통합됨) | 한 입력창에서 질문부터 파일 작업까지 처리 | 질문, 글쓰기, 자료 조사, 문서·표·발표자료 같은 파일 만들기, 예약 작업. 코드 프로젝트를 Git 기록과 함께 고치는 용도는 아님 | 모든 사람 |
 | Claude 데스크톱 앱의 Code 탭 | 화면으로 쓰는 Claude Code | 폴더를 지정하면 파일을 만들고 고침. 바뀐 내용을 화면에서 확인하고, 여러 작업을 나란히 진행하고, 만든 화면을 미리 봄 | 터미널이 낯선 입문자 |
 | Claude Code CLI | 터미널에서 쓰는 Claude Code | Code 탭과 같은 엔진. 스크립트 연결, 자동화, 세부 옵션 조정에 강함 | 터미널에 익숙한 개발자 |
 
-- 데스크톱 앱에는 Chat, Cowork, Code 세 탭이 있습니다. Cowork는 코드가 아닌 긴 업무를 맡기는 탭입니다.
+- 2026년 9월 16일에 Cowork가 일반 채팅과 합쳐져 별도 모드가 없어졌습니다. 한 입력창에 요청하면 Claude가 답만 할지, 파일을 다루는 긴 작업으로 이어갈지 스스로 판단합니다. 예전 Cowork 작업은 Recents(최근 항목)에 대화와 함께 표시됩니다. 단계적으로 배포되어서, 계정에 따라 Chat과 Cowork가 나뉜 화면이 남아 있을 수 있습니다.
+- 반복 실행하는 예약 작업(Scheduled tasks)도 일반 대화창에서 만들고, 화면의 예약됨 항목에서 확인합니다. 메뉴 이름은 앱 버전과 요금제에 따라 다르게 보일 수 있습니다.
+- 일반 대화창의 파일 작업은 기본적으로 Anthropic 클라우드에서 실행됩니다. 내 컴퓨터의 폴더나 브라우저가 필요한 작업은 데스크톱 앱이 켜져 있어야 합니다. 내 컴퓨터에서만 돌리려면 Code 탭을 씁니다.
 - Code 탭과 CLI는 같은 설정 파일과 CLAUDE.md를 읽습니다. 4장에서 만드는 작업 규칙은 두 곳에 똑같이 적용됩니다.
 - Code 탭은 앱에 Claude Code가 들어 있어서 따로 설치할 것이 없습니다. CLI는 별도로 설치해야 합니다.
 - 터미널에서 하던 작업은 `/desktop` 명령으로 데스크톱 앱에 옮겨 이어갈 수 있습니다.
@@ -63,7 +65,7 @@
 
 | 용도 | Anthropic | OpenAI |
 | --- | --- | --- |
-| 대화 | Claude 앱의 Chat 탭 | ChatGPT 앱의 ChatGPT |
+| 대화와 문서 작업 | Claude 앱의 기본 대화창 | ChatGPT 앱의 ChatGPT |
 | 화면으로 코딩 | Claude 앱의 Code 탭 | ChatGPT 앱의 Codex |
 | 터미널로 코딩 | Claude Code CLI | Codex CLI |
 | AI가 읽는 규칙 파일 | CLAUDE.md | AGENTS.md |
@@ -74,7 +76,7 @@
 - 입문자는 화면으로 쓰는 코딩 에이전트(Code 탭 또는 앱의 Codex)로 시작합니다. 이 교재의 4장 이후는 Claude Code를 기준으로 설명합니다.
 - CLI는 자동화가 필요해질 때 배워도 늦지 않습니다. 엔진이 같아서 익힌 지시 방법은 그대로 쓸 수 있습니다.
 
-이 절의 내용은 2026년 12월 기준입니다. 출처: [Claude Code 데스크톱 문서](https://code.claude.com/docs/en/desktop), [Claude Code 데스크톱 시작하기](https://code.claude.com/docs/en/desktop-quickstart), [Codex 앱 기능](https://developers.openai.com/codex/app/features.md), [새 ChatGPT 데스크톱 앱으로 옮기기](https://help.openai.com/en/articles/20001276)
+이 절의 내용은 2026년 12월 기준입니다. 출처: [Claude Code 데스크톱 문서](https://code.claude.com/docs/en/desktop), [Claude Code 데스크톱 시작하기](https://code.claude.com/docs/en/desktop-quickstart), [Codex 앱 기능](https://developers.openai.com/codex/app/features.md), [새 ChatGPT 데스크톱 앱으로 옮기기](https://help.openai.com/en/articles/20001276), [Claude Cowork와 채팅이 하나의 Claude로 통합됨](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude), [웹·데스크톱·모바일에서 Cowork 사용하기](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile)
 
 ## 기억할 원칙 3가지
 
