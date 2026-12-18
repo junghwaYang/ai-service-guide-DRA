@@ -1,0 +1,61 @@
+:root {
+  --vp-font-family-base: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --vp-c-brand-1: #3182f6;
+  --vp-c-brand-2: #1b64da;
+  --vp-c-brand-3: #3182f6;
+  --vp-c-brand-soft: rgba(49, 130, 246, 0.12);
+  --vp-c-text-1: #191f28;
+  --vp-c-text-2: #4e5968;
+}
+
+.dark {
+  --vp-c-brand-1: #64a8ff;
+  --vp-c-brand-2: #3182f6;
+  --vp-c-text-1: #e5e8eb;
+  --vp-c-text-2: #b0b8c1;
+}
+
+body,
+.vp-doc,
+.VPHero {
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+}
+
+.vp-doc p,
+.vp-doc li {
+  line-height: 1.75;
+}
+
+.vp-doc table {
+  display: table;
+  width: 100%;
+}
+
+.vp-doc img[src$='.svg'] {
+  width: 100%;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+}
+
+.dark .vp-doc img[src$='.svg'] {
+  filter: invert(0.92) hue-rotate(180deg);
+}
+
+.home-body {
+  max-width: 960px;
+  margin: 48px auto 0;
+  padding: 0 24px 64px;
+}
+
+.home-body h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.home-body p {
+  line-height: 1.75;
+  color: var(--vp-c-text-2);
+  margin: 16px 0;
+}
