@@ -64,3 +64,44 @@
 | 화면 설계서 (와이어프레임) | 화면에 무엇이 어디에 놓이는지 그린 뼈대 도면. 색과 그림은 넣지 않음 |
 | 환경변수 (.env) | API 키나 비밀번호처럼 코드에 직접 쓰면 안 되는 값을 따로 담아 두는 설정. GitHub에 올리면 안 된다 |
 | 힉의 법칙 | 선택지의 수와 복잡도가 늘수록 결정에 걸리는 시간이 길어진다는 법칙. 선택지를 무조건 줄이라는 뜻은 아님 |
+
+## 더 배우려면
+
+이 교재에 나온 개념을 더 깊이 배우고 싶을 때 쓰는 검색 키워드와 사이트입니다.
+
+### 검색 키워드
+
+| 배우고 싶은 것 | 검색 키워드 |
+| --- | --- |
+| 화면이 편한지 판단하는 기준 | UX 휴리스틱, usability heuristics, Laws of UX |
+| 시선과 중요도 순서 | 시각 위계, visual hierarchy, 게슈탈트 원리 |
+| 색, 글자, 간격 규칙 | 타이포그래피 기초, 컬러 이론, 8pt grid |
+| 버튼, 입력창 같은 부품의 정석 | UI 패턴, UI design patterns, 컴포넌트 가이드라인 |
+| 디자인 시스템 | design system, design tokens |
+| 왜 그렇게 그렸는지 설명하고 검토하기 | design rationale, design critique |
+| 사용자 반응 확인 | 사용성 테스트, usability testing, 휴리스틱 평가 |
+| 기본 이론 전체 | HCI(Human-Computer Interaction), 인터랙션 디자인, 정보 디자인 |
+
+### 읽을 곳
+
+| 사이트 | 어떤 곳인가 |
+| --- | --- |
+| [Nielsen Norman Group](https://www.nngroup.com/articles/) | UX 연구 기관의 글 모음. 7장의 닐슨의 10가지 원칙과 8장의 크리틱 정의가 여기서 나왔다 |
+| [Interaction Design Foundation](https://ixdf.org/literature/topics/design-critiques) | 디자인 교육 플랫폼. 용어별 정의 글을 무료로 볼 수 있다 |
+| [Laws of UX](https://lawsofux.com/) | UX 법칙을 법칙별로 정리한 사이트. 힉의 법칙, 제이콥의 법칙이 여기 있다 |
+| [Material Design 3](https://m3.material.io/) | 구글의 디자인 시스템. 지침, 스타일, 컴포넌트를 볼 수 있다 |
+| [Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/) | 애플 플랫폼의 디자인 지침. 페이지가 자바스크립트로 그려져서 브라우저에서 열어야 한다 |
+
+### 책
+
+| 책 | 다루는 것 |
+| --- | --- |
+| 『Don't Make Me Think』 (스티브 크룩) | 웹과 앱의 사용성 |
+| 『The Design of Everyday Things』 (도널드 노먼) | 사물과 화면이 사용자를 어떻게 헷갈리게 하는지 |
+| 『Discussing Design』 (애덤 코너, 에런 이리사리) | 디자인 피드백과 크리틱 |
+
+책은 이름과 저자만 정리했고, 한국어판 여부와 최신 판은 확인하지 않았습니다.
+
+### 읽는 순서 제안
+
+교재의 제안이며 외부 출처는 없습니다. 휴리스틱, 시각 위계, 컴포넌트 가이드라인, 디자인 시스템 순으로 읽으면 이 교재의 흐름과 같습니다.
