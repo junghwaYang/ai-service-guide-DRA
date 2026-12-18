@@ -40,6 +40,10 @@ export default defineConfig({
         ]
       },
       {
+        text: '출시까지',
+        items: [{ text: '9장. 전체 개발 흐름', link: '/09-full-flow' }]
+      },
+      {
         text: '부록',
         items: [{ text: '요약과 용어 사전', link: '/appendix' }]
       }
