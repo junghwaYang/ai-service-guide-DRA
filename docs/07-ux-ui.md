@@ -96,6 +96,21 @@ UX(User Experience, 사용자 경험)는 사용자가 서비스를 쓰면서 겪
 | 터치 영역 | 휴대폰에서 누르는 요소는 약 44px 이상 | "휴대폰에서 버튼을 누르기 쉽게 키워줘" |
 | 글자 대비 | 회색 배경에 연한 회색 글씨 금지 | "글자가 배경에서 잘 읽히는지 확인해줘" |
 
+## 접근성 최소 기준
+
+접근성은 시력이 낮거나 색을 구분하기 어렵거나 손이 불편한 사람도 서비스를 쓸 수 있게 만드는 일입니다. 햇빛 아래에서 휴대폰을 보는 사람에게도 같은 기준이 도움이 됩니다. 입문 단계에서는 아래 네 가지만 지킵니다. 숫자 기준은 국제 표준인 WCAG 2.2를 따랐습니다.
+
+| 항목 | 기준 | AI에게 하는 말 |
+| --- | --- | --- |
+| 글자 대비 | 글자와 배경의 밝기 차이(대비율)가 본문은 4.5:1 이상, 큰 글자(24px 이상, 굵은 글씨는 약 19px 이상)는 3:1 이상 | "본문 글자색과 배경색의 색 코드를 알려줘. 내가 대비 확인 도구로 재 볼게" |
+| 누르는 영역 | WCAG 2.2의 최소 기준은 24px, 강화 기준은 44px. 이 교재는 위 표의 44px을 따른다 | "휴대폰에서 누르는 요소 중 44px보다 작은 곳을 찾아줘" |
+| 색만으로 구분하지 않기 | 오류와 성공을 색 하나로만 알리지 않고 글자나 아이콘을 함께 쓴다 | "오류는 빨간색과 함께 '입력을 확인해 주세요' 같은 문장도 보여줘" |
+| 이미지 설명 | 내용을 전달하는 이미지에는 설명 문구(대체 텍스트)를 붙이고, 장식용 이미지는 비워 둔다 | "의미가 있는 이미지에 대체 텍스트를 넣어줘" |
+
+연한 회색 글씨가 흐려 보이는 이유는 대부분 대비 부족입니다. 예를 들어 흰 배경 위의 `#777777`은 대비율이 약 4.47:1이라 4.5:1 기준에 못 미칩니다(WebAIM). 색 코드 두 개를 넣으면 대비율을 계산해 주는 도구(예: WebAIM Contrast Checker)로 직접 확인합니다.
+
+앞의 두 항목은 위 출처에서 숫자를 확인했고, 뒤의 두 항목은 일반적인 접근성 원칙입니다. 법적 적용 여부는 서비스 종류마다 달라서 이 교재에서는 다루지 않습니다.
+
 ## 화면 체크리스트
 
 AI가 만든 화면을 볼 때마다 이 목록으로 확인합니다.
@@ -126,9 +141,13 @@ AI가 만든 화면을 볼 때마다 이 목록으로 확인합니다.
 - [ ] 화면 하나를 체크리스트로 진단해 봤다
 - [ ] 찾은 문제를 AI 지시문으로 바꿔 봤다
 - [ ] 다른 사람에게 5초 테스트를 해 봤다
+- [ ] 본문 글자와 배경의 대비율을 도구로 재 봤다
 
 ## 출처
 
 - [10 Usability Heuristics for User Interface Design (Nielsen Norman Group)](https://www.nngroup.com/articles/ten-usability-heuristics/)
 - [Hick's Law (Laws of UX)](https://lawsofux.com/hicks-law/)
 - [Jakob's Law (Laws of UX)](https://lawsofux.com/jakobs-law/)
+- [Understanding SC 1.4.3 Contrast (Minimum) (W3C)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
+- [Understanding SC 2.5.8 Target Size (Minimum) (W3C)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)
+- [Contrast and Color Accessibility (WebAIM)](https://webaim.org/articles/contrast/)
