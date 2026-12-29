@@ -59,3 +59,7 @@ body,
   color: var(--vp-c-text-2);
   margin: 16px 0;
 }
+
+.dark .quiz-option.right .quiz-mark {
+  color: var(--vp-c-brand-1);
+}
