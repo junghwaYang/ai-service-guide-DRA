@@ -111,6 +111,51 @@ UX(User Experience, 사용자 경험)는 사용자가 서비스를 쓰면서 겪
 
 앞의 두 항목은 위 출처에서 숫자를 확인했고, 뒤의 두 항목은 일반적인 접근성 원칙입니다. 법적 적용 여부는 서비스 종류마다 달라서 이 교재에서는 다루지 않습니다.
 
+## 반응형: 화면 크기에 맞춰 달라지는 화면
+
+반응형(responsive) 화면은 같은 주소, 같은 코드로 휴대폰, 태블릿, PC 화면 크기에 맞춰 배치가 달라지는 화면입니다. 휴대폰용과 PC용을 따로 만들지 않고 하나를 만듭니다. "반응형 웹 디자인"이라는 이름은 2010년 Ethan Marcotte가 A List Apart에 쓴 글에서 시작됐고, 세 가지 재료로 이루어집니다.
+
+| 재료 | 뜻 | 화면에서 보이는 모습 |
+| --- | --- | --- |
+| 유연한 배치 (fluid grid) | 칸의 너비를 고정 픽셀이 아니라 비율로 잡는다 | 창을 줄이면 칸도 같이 줄어든다 |
+| 유연한 이미지 | 이미지도 칸에 맞춰 같이 줄어든다 | 사진이 화면 밖으로 삐져나오지 않는다 |
+| 미디어 쿼리 (media query) | 화면 너비가 정한 값을 넘거나 못 미치면 다른 배치를 적용한다 | PC에서는 3열, 휴대폰에서는 1열 |
+
+배치가 바뀌는 화면 너비의 경계를 브레이크포인트(breakpoint)라고 합니다. 가장 흔한 방식은 휴대폰 화면부터 만들고 넓은 화면에서 필요한 변화만 더하는 모바일 우선(mobile-first)입니다. 많이 쓰이는 스타일 도구인 Tailwind CSS의 기본 경계는 아래와 같습니다(기본 글자 크기 16px로 환산한 값). 접두어가 없는 값은 모든 화면에 적용되고, 접두어가 붙은 값은 그 너비 이상에서 적용됩니다.
+
+| 접두어 | 적용되는 화면 너비 |
+| --- | --- |
+| 없음 | 모든 화면 (휴대폰 기준) |
+| sm: | 640px 이상 |
+| md: | 768px 이상 |
+| lg: | 1024px 이상 |
+| xl: | 1280px 이상 |
+| 2xl: | 1536px 이상 |
+
+sm은 "휴대폰"이 아니라 "640px 이상"이라는 뜻이므로, 휴대폰 화면은 접두어 없는 기본값으로 만듭니다. 이 숫자는 기기 목록이 아니라 출발점입니다. 작은 화면에서 시작해 내용이 깨지는 지점에서 경계를 더하는 방식을 권합니다(web.dev).
+
+### AI가 자주 놓치는 것
+
+| 증상 | 의심할 곳 | AI에게 하는 말 |
+| --- | --- | --- |
+| 휴대폰에서 글자가 아주 작고, PC 화면을 줄여 놓은 것처럼 보인다 | 화면 크기 설정(viewport 태그)이 없다. 없으면 휴대폰이 넓은 가상 화면에 그린 뒤 줄여서 보여 준다 | "HTML의 head에 viewport 설정이 있는지 확인하고, 없으면 넣어줘" |
+| 좌우로 스크롤된다 | 화면보다 넓은 이미지, 표, 고정 너비 요소 | "너비 375px에서 가로 스크롤을 만드는 요소를 찾아 화면 안에 들어오게 고쳐줘" |
+| 표나 목록의 오른쪽이 잘린다 | 칸이 많은 표를 그대로 줄였다 | "휴대폰에서는 표 대신 카드 목록으로 보여줘" |
+| 마우스를 올려야 나오는 메뉴가 안 열린다 | 터치 화면에는 마우스를 올리는 동작이 없는 경우가 많다 | "마우스 올리기에 의존하는 기능은 눌러서 열리게 바꿔줘" |
+| 버튼이 작아 누르기 어렵다 | 누르는 영역이 44px보다 작다 | 위 접근성 표의 "누르는 영역"과 같은 지시를 쓴다 |
+
+viewport 설정의 권장 형태는 `<meta name="viewport" content="width=device-width, initial-scale=1">` 한 줄입니다(web.dev, MDN). AI가 확대를 막는 값(`maximum-scale=1`, `user-scalable=no`)을 넣었다면 빼 달라고 합니다. 시력이 낮은 사람이 화면을 확대할 수 없게 되기 때문입니다(web.dev). 표의 뒤쪽 세 행의 해결 문구는 교재의 제안입니다.
+
+### 직접 확인하는 방법
+
+1. 배포 주소나 localhost 화면을 크롬에서 열고 F12(또는 우클릭 후 "검사")를 누릅니다.
+2. 개발자 도구 위쪽의 기기 모양 아이콘(Toggle device toolbar)을 누르면 휴대폰 크기로 바뀝니다.
+3. 너비를 직접 끌어 늘였다 줄이면서 배치가 바뀌는 지점과 깨지는 지점을 봅니다.
+4. 크롬의 기본 너비 목록에는 Mobile S 320px, Mobile M 375px, Mobile L 425px, Tablet 768px, Laptop 1024px이 있습니다. 가장 좁은 320px, 375px, 768px, 1024px 네 곳을 기준으로 삼습니다(교재의 제안).
+5. 기기 모드는 모바일 화면을 흉내 내는 근사치입니다. 마지막에는 실제 휴대폰으로 배포 주소를 열어 확인합니다(Chrome 문서).
+
+PC에서만 쓰는 내부 프로그램이라면 휴대폰 대응을 범위에서 뺄 수 있습니다. 이때는 6장에서 정한 "만들지 않을 것"에 "휴대폰 화면 대응"을 적어 두어, 일부러 뺀 것임을 기록으로 남깁니다. 공개 서비스나 휴대폰에서 열 가능성이 있는 서비스는 반응형을 기본으로 합니다(교재의 제안).
+
 ## 화면 체크리스트
 
 AI가 만든 화면을 볼 때마다 이 목록으로 확인합니다.
@@ -132,7 +177,8 @@ AI가 만든 화면을 볼 때마다 이 목록으로 확인합니다.
 3. 찾은 것마다 "자주 걸리는 불편함 유형" 표에서 가장 가까운 유형과 어긴 원칙을 찾아 이름을 붙인다. 예: "버튼이 3개라 한 화면 한 목표를 어겼다"
 4. 그 불편함을 고치라는 AI 지시문을 한 문장으로 쓴다. 예: "주요 버튼은 하나만 두고 나머지는 테두리 버튼으로"
 5. 내 서비스 화면 하나로 2~4를 반복한다.
-6. 마지막으로 가까운 사람 한 명에게 5초 테스트를 하고, 내가 찾은 문제와 비교한다.
+6. 내 서비스 화면 하나를 크롬 기기 모드의 320px, 375px, 768px, 1024px에서 보고, 깨지는 곳을 찾아 AI 지시문으로 바꾼다.
+7. 마지막으로 가까운 사람 한 명에게 5초 테스트를 하고, 내가 찾은 문제와 비교한다.
 
 ## 이 장의 체크
 
@@ -142,6 +188,7 @@ AI가 만든 화면을 볼 때마다 이 목록으로 확인합니다.
 - [ ] 찾은 문제를 AI 지시문으로 바꿔 봤다
 - [ ] 다른 사람에게 5초 테스트를 해 봤다
 - [ ] 본문 글자와 배경의 대비율을 도구로 재 봤다
+- [ ] 크롬 기기 모드로 휴대폰 너비에서 화면을 확인해 봤다
 
 ## 출처
 
@@ -151,3 +198,10 @@ AI가 만든 화면을 볼 때마다 이 목록으로 확인합니다.
 - [Understanding SC 1.4.3 Contrast (Minimum) (W3C)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
 - [Understanding SC 2.5.8 Target Size (Minimum) (W3C)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)
 - [Contrast and Color Accessibility (WebAIM)](https://webaim.org/articles/contrast/)
+- [Responsive Web Design, Ethan Marcotte (A List Apart, 2010)](https://alistapart.com/article/responsive-web-design/)
+- [Responsive web design basics (web.dev)](https://web.dev/articles/responsive-web-design-basics)
+- [Accessible responsive design (web.dev)](https://web.dev/articles/accessible-responsive-design)
+- [Responsive web design: Mobile first (MDN)](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Responsive/Mobile_first)
+- [Viewport meta element (MDN)](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Viewport_meta_element)
+- [Responsive design (Tailwind CSS)](https://tailwindcss.com/docs/responsive-design)
+- [Simulate mobile devices with device mode (Chrome DevTools)](https://developer.chrome.com/docs/devtools/device-mode)
